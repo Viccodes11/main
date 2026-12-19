@@ -99,7 +99,7 @@ reports key names only.
 | METRICS_ENABLED | boolean | true |  | Enable or disable the Prometheus metrics endpoint | no | no |
 | METRICS_PATH | string | /metrics |  | URL path for the Prometheus metrics endpoint | no | no |
 | METRICS_TOKEN | string |  |  | Authentication token for the metrics endpoint (Bearer token) | yes | no |
-| NOIR_PROOF_TIMEOUT_SECONDS | string | 300 |  | Timeout for Noir proof generation (seconds) | no | no |
+| NOIR_PROOF_TIMEOUT_SECONDS | integer | 180 | 1..3600 | Timeout for Noir proof generation (seconds) | no | no |
 | NOIR_WORKER_ENABLED | boolean | app_env != "production" |  | Enable or disable the Noir worker for proof generation | no | no |
 | OTEL_ENABLED | boolean | false |  | Enable or disable OpenTelemetry tracing | no | no |
 | OTEL_EXPORTER_OTLP_TRACES_ENDPOINT | string |  |  | OTLP/HTTP endpoint for exporting traces | no | no |
@@ -124,6 +124,9 @@ reports key names only.
 | RETENTION_INTERVAL_SECONDS | integer | 3600 | must be positive | Interval between retention worker runs (seconds) | no | no |
 | RETENTION_WORKER_ENABLED | boolean | false |  | Enable or disable the retention worker | no | no |
 | SECURITY_HEADERS_ENABLED | boolean | true |  | Enable or disable security headers (X-Content-Type-Options, etc.) | no | no |
+| STEGO_CPU_LIMIT_SECONDS | integer | 60 | 1..3600 | CPU time limit per steganography worker process (seconds) | no | no |
+| STEGO_MEMORY_LIMIT_BYTES | integer | 536870912 | 16777216..17179869184 | Virtual memory limit per steganography worker process (bytes) | no | no |
+| STEGO_POOL_MAX_WORKERS | integer | 4 | 1..64 | Maximum worker processes in the steganography pool | no | no |
 | TRUSTED_PROXIES | list of strings |  |  | Comma-separated list of trusted proxy CIDR ranges for IP address resolution | no | no |
 | UPLOAD_CHUNK_BYTES | string |  |  | Size of upload chunks in bytes (clamped between 4096 and 1048576) | no | no |
 | UPLOAD_SESSION_TTL_SECONDS | integer | 3600 | must be non-negative (0 disables expiry) | Time-to-live for upload sessions in seconds | no | no |
